@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "office-crm": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["--import", "tsx", "mcp-server/src/index.ts"]
+    }
+  }
+}

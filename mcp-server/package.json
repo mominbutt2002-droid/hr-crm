@@ -1,0 +1,6 @@
+{
+  "name": "office-crm-mcp",
+  "private": true,
+  "description": "MCP-сервер Офис-CRM для ИИ-агента. Запуск: pnpm mcp (из корня проекта).",
+  "type": "module"
+}

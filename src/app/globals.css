@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+/* ─── Цвета: светлая тема ─────────────────────────────────── */
+:root {
+  --bg: oklch(0.985 0.004 270);
+  --fg: oklch(0.21 0.03 270);
+  --muted: oklch(0.52 0.03 270);
+  --card: oklch(1 0 0 / 0.62);
+  --card-strong: oklch(1 0 0 / 0.85);
+  --border: oklch(0.2 0.03 270 / 0.1);
+  --ring: oklch(0.6 0.2 275 / 0.45);
+  --primary: oklch(0.55 0.22 275);
+  --primary-fg: oklch(0.99 0 0);
+  --accent: oklch(0.7 0.16 200);
+  --danger: oklch(0.6 0.21 25);
+  --st-in: oklch(0.68 0.17 155);
+  --st-out: oklch(0.76 0.16 70);
+  --st-off: oklch(0.65 0.02 270);
+  --blob-1: oklch(0.78 0.15 285 / 0.55);
+  --blob-2: oklch(0.82 0.12 200 / 0.5);
+  --blob-3: oklch(0.85 0.12 340 / 0.4);
+}
+
+/* ─── Цвета: тёмная тема ──────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: oklch(0.16 0.02 275);
+    --fg: oklch(0.95 0.01 270);
+    --muted: oklch(0.7 0.02 270);
+    --card: oklch(0.24 0.03 275 / 0.55);
+    --card-strong: oklch(0.24 0.03 275 / 0.85);
+    --border: oklch(1 0 0 / 0.09);
+    --ring: oklch(0.7 0.18 275 / 0.5);
+    --primary: oklch(0.68 0.19 278);
+    --blob-1: oklch(0.45 0.2 285 / 0.5);
+    --blob-2: oklch(0.45 0.14 210 / 0.45);
+    --blob-3: oklch(0.42 0.16 340 / 0.35);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-card-strong: var(--card-strong);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-fg: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-st-in: var(--st-in);
+  --color-st-out: var(--st-out);
+  --color-st-off: var(--st-off);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: light dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+/* Стеклянная панель */
+@utility glass {
+  background: var(--card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    0 1px 0 0 oklch(1 0 0 / 0.08) inset,
+    0 20px 50px -24px oklch(0.2 0.05 275 / 0.35);
+}
+
+/* ─── Живой фон («аврора») ────────────────────────────────── */
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(70px);
+  will-change: transform;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6vw, -4vh, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-5vw, 5vh, 0) scale(0.95);
+  }
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* Подсветка, бегущая по краю у основной кнопки */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.btn-shine {
+  background:
+    linear-gradient(var(--primary), var(--primary)) padding-box,
+    conic-gradient(
+      from var(--angle),
+      transparent 70%,
+      oklch(1 0 0 / 0.9),
+      transparent 85%
+    )
+    border-box;
+  border: 1px solid transparent;
+  animation: spin-angle 4s linear infinite;
+}
+
+@keyframes spin-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* ─── Переходы между страницами (View Transitions) ────────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+}
+
+::view-transition-group(site-header) {
+  animation-duration: 0s;
+}
+
+/* ─── Уважаем «уменьшить движение» ────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Карта ───────────────────────────────────────────────── */
+.map-pin {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px 9999px 9999px 0;
+  transform: rotate(-45deg);
+  background: var(--pin, var(--primary));
+  border: 3px solid white;
+  box-shadow: 0 6px 16px -4px oklch(0 0 0 / 0.45);
+  cursor: pointer;
+  transition: scale 0.2s ease;
+}
+
+.map-pin:hover {
+  scale: 1.2;
+}
+
+.map-popup {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: oklch(0.2 0.03 270);
+}
+
+.map-popup a {
+  font-weight: 600;
+  color: oklch(0.5 0.22 275);
+}
+
+.map-popup div {
+  color: oklch(0.45 0.03 270);
+  margin-top: 2px;
+}
+
+/* Живая карта и план: сотрудники плавно переходят к новой точке между шагами */
+.live-dot {
+  transition:
+    left 2.4s linear,
+    top 2.4s linear;
+}
+
+.live-map-person {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: var(--st-out);
+  color: oklch(0.2 0.03 270);
+  border: 3px solid white;
+  font: 700 11px var(--font-sans);
+  box-shadow: 0 6px 16px -4px oklch(0 0 0 / 0.45);
+  cursor: pointer;
+}
+
+.live-map-person[data-selected="true"] {
+  outline: 4px solid var(--ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot {
+    transition: none;
+  }
+}
+
+/* Горизонтальная прокрутка меню без полосы прокрутки */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
